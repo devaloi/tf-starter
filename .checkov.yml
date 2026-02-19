@@ -1,0 +1,9 @@
+compact: true
+framework:
+  - terraform
+quiet: true
+skip-check:
+  - CKV_AWS_144  # S3 cross-region replication (not needed for starter)
+  - CKV_AWS_145  # S3 KMS encryption (using AES256 instead)
+  - CKV2_AWS_6   # S3 public access block (handled in module)
+  - CKV_AWS_337  # RDS CA certificate (not configurable in basic setup)
