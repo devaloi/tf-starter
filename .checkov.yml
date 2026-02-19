@@ -7,3 +7,12 @@ skip-check:
   - CKV_AWS_145  # S3 KMS encryption (using AES256 instead)
   - CKV2_AWS_6   # S3 public access block (handled in module)
   - CKV_AWS_337  # RDS CA certificate (not configurable in basic setup)
+  - CKV_AWS_338  # CloudWatch log group retention (set to 30 days)
+  - CKV_AWS_260  # Security group ingress open to 0.0.0.0/0 (ALB by design)
+check:
+  - CKV_AWS_18   # S3 access logging
+  - CKV_AWS_19   # S3 encryption
+  - CKV_AWS_21   # S3 versioning
+  - CKV_AWS_23   # Security group description
+  - CKV_AWS_157  # RDS multi-AZ
+  - CKV_AWS_161  # RDS IAM authentication

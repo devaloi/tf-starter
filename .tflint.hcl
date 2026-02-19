@@ -4,6 +4,10 @@ plugin "aws" {
   source  = "github.com/terraform-linters/tflint-ruleset-aws"
 }
 
+config {
+  call_module_type = "local"
+}
+
 rule "terraform_deprecated_interpolation" {
   enabled = true
 }
@@ -39,5 +43,9 @@ rule "terraform_unused_declarations" {
 }
 
 rule "terraform_unused_required_providers" {
+  enabled = true
+}
+
+rule "terraform_typed_variables" {
   enabled = true
 }
