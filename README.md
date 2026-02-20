@@ -1,5 +1,7 @@
 # tf-starter
 
+[![CI](https://github.com/devaloi/tf-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/devaloi/tf-starter/actions/workflows/ci.yml)
+
 Reusable, tested Terraform modules for AWS infrastructure — VPC, ECS Fargate, RDS PostgreSQL, S3, and IAM — composed into a full production stack with Terratest integration tests and multi-environment examples.
 
 ## Architecture
