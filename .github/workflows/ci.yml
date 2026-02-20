@@ -54,6 +54,15 @@ jobs:
   tflint:
     name: TFLint
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        directory:
+          - modules/vpc
+          - modules/ecs
+          - modules/rds
+          - modules/s3
+          - modules/iam
     steps:
       - uses: actions/checkout@v4
 
@@ -63,6 +72,9 @@ jobs:
 
       - name: Init TFLint
         run: tflint --init
+        env:
+          TFLINT_CONFIG_FILE: ${{ github.workspace }}/.tflint.hcl
 
       - name: Run TFLint
-        run: tflint --recursive --config "$(pwd)/.tflint.hcl"
+        working-directory: ${{ matrix.directory }}
+        run: tflint --config "${{ github.workspace }}/.tflint.hcl"
